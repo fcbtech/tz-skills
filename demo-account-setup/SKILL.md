@@ -636,6 +636,22 @@ If — and only if — the teammate overrode the base URL with a specific value,
 `Base URL: <BASE_URL>` line to the summary so they know which env the scripts ran against. When the
 default template base URL was used, omit it entirely.
 
+If `EMAIL` ends in `.test`, always add this next step to the report. The account's login is blocked
+1 hour after signup until its email is verified, and a `.test` address can't receive the OTP email:
+
+```
+⚠️ Verify this account before sharing it:
+  Ops dashboard → Company → Verify Demo Account → enter <EMAIL> → Send OTP
+  The OTP comes to your own registered mobile number, not to the demo email.
+```
+
+The dashboard must be on the same server as the account: **Production** for the default base URL,
+**Training** if the teammate overrode it with a staging URL. On the wrong server the account is not found.
+
+Only TranZact staff with ops dashboard access can do this; anyone else should ask the ops team. If
+`EMAIL` is a real inbox, say instead that the first login after 1 hour asks for an OTP sent to it.
+Never ask the teammate to paste an OTP into the chat.
+
 Mention the OCs, units, and inventory were seeded. For the logo: if one was uploaded (from a
 supplied file, or one you fetched from the company website), note it; if `LOGO_PATH` was empty,
 note the account has no logo. **List every document step
@@ -696,6 +712,8 @@ backend error worth reporting.
 
 - **Signup 400 "email already exists"** → ask for a different `EMAIL`, rewrite `data.md`, restart at
   step 6.
+- **Login shows "Email Verification Required"** → the account is more than 1 hour old and not verified.
+  For a `.test` email, verify it from the ops dashboard (see Step 7); no re-run is needed.
 - **Onboarding step fails after signup succeeds** → the account exists but is half-baked. Ask the
   teammate to pick a new email; do not try to resume.
 - **OC steps fail with "counter-party not found" or "item not found"** → step 1/2/3 didn't complete
