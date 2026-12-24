@@ -1,0 +1,19 @@
+demo-account-setup/SKILL.md
+  s_865a8470bcff0c::t_2491a17568e99c 639-654,715-716
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9c5bd3eb6bcc49e0b93a5202b93cbb31505af3a2",
+  "prompts": {},
+  "sessions": {
+    "s_865a8470bcff0c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8b16fdde-4328-4420-95d5-170bb08d6394",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Faizal Mahmood <129145958+codebyfaizal@users.noreply.github.com>"
+    }
+  }
+}
