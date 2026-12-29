@@ -1,6 +1,6 @@
 ---
 name: tz-sdlc
-description: Create a sub-issue in fcbtech/pm that follows the TranZact SDLC SOP - real parent link, issue type, Subtype, Priority, Story Points, Status, Due Date, assignee, uat label, Project 86 and a complete description. Use when the user asks to create a sub-issue, child issue, pm ticket, dev task, QA task, QA bug, production bug or suggestion under an epic or another pm issue.
+description: Create a sub-issue in fcbtech/pm that follows the TranZact SDLC SOP - real parent link, issue type, Subtype, Priority, Story Points, Status, Due Date, assignee, uat label, Project 86 and a complete description. Use when the user asks to create a sub-issue, child issue, pm ticket, dev task, QA task, QA bug, production bug or suggestion under an epic or another pm issue. Also use before opening any pull request in an fcbtech repo, because every PR must link to a sub-issue.
 compatibility: Requires Python 3.10+, network access, and gh 2.94+ signed in with the repo, project and read:org scopes.
 ---
 
@@ -10,7 +10,7 @@ Creates one sub-issue in `fcbtech/pm` per the [SDLC SOP](https://outline.letstra
 
 ## Steps
 
-1. **Get the parent.** Use the issue number the user gave. If they gave none, list likely open parents and ask. Never guess.
+1. **Get the parent.** Use the issue the user gave, or the one the work already names. If there is neither, always ask the user, listing likely open parents. Never guess, and never create an issue without a parent. If you are a subagent, stop and return the question.
 2. **Look for a duplicate:** `gh issue list -R fcbtech/pm --state all --search "<keywords>"`. If one exists, show it and stop.
 3. **Pick the subtype** from the table. The script derives the issue type from it.
 4. **Write the description.** Copy `assets/<subtype>.md` to a temporary file and fill every section from what the user said, the code or the PR. Write `Not known yet` for a fact nobody has. Do not invent causes, numbers or impact. Leave out secrets and customer personal data.
@@ -22,6 +22,25 @@ Creates one sub-issue in `fcbtech/pm` per the [SDLC SOP](https://outline.letstra
 python3 scripts/create_subissue.py --parent 1234 --subtype dev \
   --title "Inventory: add batch filter to the stock report" --body-file /tmp/body.md \
   --priority High --status Todo --assignee @me --points 4 --dry-run
+```
+
+## Before opening a pull request
+
+Every PR in an fcbtech repo must link to a sub-issue that has a parent.
+
+1. If the work already has a sub-issue, use it. Otherwise create one with the steps above, including asking for the parent.
+2. Start the PR description with `Closes fcbtech/pm#<number>`. Use `Part of fcbtech/pm#<number>` when more PRs are needed to finish the issue. PM automation ignores `Part of`, so update that issue's fields yourself.
+3. Write a description file in one command and run `gh pr create` in a later one.
+
+`scripts/check_pr_link.py` enforces this as a Claude Code hook and blocks a PR that is not linked. To set it up, add this to `hooks.PreToolUse` in `~/.claude/settings.json`, keeping any hooks already there:
+
+```json
+{
+  "matcher": "Bash",
+  "hooks": [
+    { "type": "command", "command": "python3 \"$HOME/.claude/skills/tz-sdlc/scripts/check_pr_link.py\"", "timeout": 60 }
+  ]
+}
 ```
 
 ## Subtype

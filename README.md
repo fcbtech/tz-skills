@@ -227,6 +227,8 @@ gh auth refresh -s project,read:org
 cp -R tz-sdlc ~/.claude/skills/tz-sdlc
 ```
 
+To block PRs that are not linked to a sub-issue, also add the hook shown in `tz-sdlc/SKILL.md`.
+
 Then ask naturally, for example `Create a dev sub-issue under pm#1234 for the batch filter`. Run its tests with `pytest tz-sdlc/tests`.
 
 ## Agent Instructions
