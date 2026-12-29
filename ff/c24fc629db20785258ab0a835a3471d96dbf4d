@@ -1,0 +1,37 @@
+.gitignore
+  s_e86af1d4b6b91e::t_0153eaaa7b87e6 5-9
+README.md
+  s_e86af1d4b6b91e::t_1ff2161d4984d9 51,221-231
+sdlc-subissue/SKILL.md
+  s_e86af1d4b6b91e::t_ea8b13a40c23d3 1-57
+sdlc-subissue/assets/dev.md
+  s_e86af1d4b6b91e::t_e2fc4fd5166514 1-11
+sdlc-subissue/assets/production-bug.md
+  s_e86af1d4b6b91e::t_234ec67f97987b 1-28
+sdlc-subissue/assets/qa-bug.md
+  s_e86af1d4b6b91e::t_ee21a5f2351db1 1-17
+sdlc-subissue/assets/qa.md
+  s_e86af1d4b6b91e::t_14cbe5d6337785 1-11
+sdlc-subissue/assets/suggestion.md
+  s_e86af1d4b6b91e::t_c343ab0bcbf4db 1-11
+sdlc-subissue/scripts/create_subissue.py
+  s_e86af1d4b6b91e::t_1bf0d326fdd887 1-383
+sdlc-subissue/tests/test_create_subissue.py
+  s_e86af1d4b6b91e::t_056d0bc6e9312c 1-137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ffc24fc629db20785258ab0a835a3471d96dbf4d",
+  "prompts": {},
+  "sessions": {
+    "s_e86af1d4b6b91e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0c695d98-c6c2-4073-b45f-2c1621ae816a",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Faizal Mahmood <129145958+codebyfaizal@users.noreply.github.com>"
+    }
+  }
+}
