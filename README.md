@@ -48,7 +48,7 @@ For a repo-wide check, validate every directory that contains a `SKILL.md`.
 
 ## Installing One Skill
 
-Each top-level folder with a `SKILL.md` is an installable skill. For example, `freshdesk/`, `outline/`, `newrelic/`, `keka/`, and `tz-cli/` can be installed independently.
+Each top-level folder with a `SKILL.md` is an installable skill. For example, `freshdesk/`, `outline/`, `newrelic/`, `keka/`, `tz-cli/`, and `sdlc-subissue/` can be installed independently.
 
 First clone the repository:
 
@@ -217,6 +217,17 @@ ln -sfn ~/.agents/skills/tz-cli ~/.codex/skills/tz-cli
 ```
 
 Add `~/.cursor/skills` the same way if you use Cursor.
+
+## SDLC Sub-issue Skill Setup
+
+The `sdlc-subissue/` skill creates sub-issues in `fcbtech/pm` with the parent link, type, fields, label and description the SDLC SOP asks for. It needs a recent `gh`, signed in with project access:
+
+```sh
+gh auth refresh -s project,read:org
+cp -R sdlc-subissue ~/.claude/skills/sdlc-subissue
+```
+
+Then ask naturally, for example `Create a dev sub-issue under pm#1234 for the batch filter`. Run its tests with `pytest sdlc-subissue/tests`.
 
 ## Agent Instructions
 
