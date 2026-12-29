@@ -1,0 +1,26 @@
+tz-sdlc/tests/test_check_pr_link.py
+  s_e86af1d4b6b91e::t_4903b5e52ba382 1-95
+tz-sdlc/scripts/check_pr_link.py
+  s_e86af1d4b6b91e::t_79e00d1c0be9e1 1-139
+  s_e86af1d4b6b91e::t_07c429938e4912 140-142
+README.md
+  s_e86af1d4b6b91e::t_056bc8cbf9855a 230-231
+tz-sdlc/SKILL.md
+  s_e86af1d4b6b91e::t_c5a8a209832e33 3,13,27-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "30f313691ac896e6d2af316a72c31451a174b87c",
+  "prompts": {},
+  "sessions": {
+    "s_e86af1d4b6b91e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0c695d98-c6c2-4073-b45f-2c1621ae816a",
+        "model": "unknown"
+      },
+      "human_author": "Faizal Mahmood <129145958+codebyfaizal@users.noreply.github.com>"
+    }
+  }
+}
