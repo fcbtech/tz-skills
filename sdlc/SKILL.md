@@ -1,5 +1,5 @@
 ---
-name: sdlc-subissue
+name: sdlc
 description: Create a sub-issue in fcbtech/pm that follows the TranZact SDLC SOP - real parent link, issue type, Subtype, Priority, Story Points, Status, Due Date, assignee, uat label, Project 86 and a complete description. Use when the user asks to create a sub-issue, child issue, pm ticket, dev task, QA task, QA bug, production bug or suggestion under an epic or another pm issue.
 compatibility: Requires Python 3.10+, network access, and gh 2.94+ signed in with the repo, project and read:org scopes.
 ---
