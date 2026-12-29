@@ -1,0 +1,6 @@
+{
+  "name": "tz-sdlc",
+  "description": "Create SOP-compliant fcbtech/pm sub-issues, and block PRs that are not linked to one.",
+  "author": { "name": "TranZact" },
+  "skills": ["./"]
+}

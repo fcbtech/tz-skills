@@ -1,0 +1,12 @@
+{
+  "name": "tz-skills",
+  "description": "TranZact organization skills",
+  "owner": { "name": "TranZact" },
+  "plugins": [
+    {
+      "name": "tz-sdlc",
+      "source": "./tz-sdlc",
+      "description": "Create SOP-compliant fcbtech/pm sub-issues, and block PRs that are not linked to one."
+    }
+  ]
+}

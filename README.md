@@ -48,7 +48,7 @@ For a repo-wide check, validate every directory that contains a `SKILL.md`.
 
 ## Installing One Skill
 
-Each top-level folder with a `SKILL.md` is an installable skill. For example, `freshdesk/`, `outline/`, `newrelic/`, `keka/`, and `tz-cli/` can be installed independently.
+Each top-level folder with a `SKILL.md` is an installable skill. For example, `freshdesk/`, `outline/`, `newrelic/`, `keka/`, `tz-cli/`, and `tz-sdlc/` can be installed independently.
 
 First clone the repository:
 
@@ -217,6 +217,25 @@ ln -sfn ~/.agents/skills/tz-cli ~/.codex/skills/tz-cli
 ```
 
 Add `~/.cursor/skills` the same way if you use Cursor.
+
+## TZ SDLC Plugin Setup
+
+`tz-sdlc/` creates sub-issues in `fcbtech/pm` that follow the SDLC SOP, and blocks PRs in `fcbtech` repos that are not linked to a sub-issue with a parent. Install it as a Claude Code plugin, which sets up both the skill and the hook:
+
+```text
+/plugin install tz-sdlc --marketplace fcbtech/tz-skills
+```
+
+It needs Python 3.10+ and `gh` 2.94+, signed in with project access:
+
+```sh
+gh auth refresh -s repo,project,read:org
+gh auth setup-git
+```
+
+Then ask naturally, for example `Create a dev sub-issue under pm#1234 for the batch filter`. Copying the folder into a skills directory also works, but does not turn the hook on.
+
+Run its tests with `pytest tz-sdlc/tests`.
 
 ## Agent Instructions
 
