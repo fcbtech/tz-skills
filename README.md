@@ -218,18 +218,24 @@ ln -sfn ~/.agents/skills/tz-cli ~/.codex/skills/tz-cli
 
 Add `~/.cursor/skills` the same way if you use Cursor.
 
-## TZ SDLC Skill Setup
+## TZ SDLC Plugin Setup
 
-The `tz-sdlc/` skill creates sub-issues in `fcbtech/pm` with the parent link, type, fields, label and description the SDLC SOP asks for. It needs a recent `gh`, signed in with project access:
+`tz-sdlc/` creates sub-issues in `fcbtech/pm` that follow the SDLC SOP, and blocks PRs in `fcbtech` repos that are not linked to a sub-issue with a parent. Install it as a Claude Code plugin, which sets up both the skill and the hook:
 
-```sh
-gh auth refresh -s project,read:org
-cp -R tz-sdlc ~/.claude/skills/tz-sdlc
+```text
+/plugin install tz-sdlc --marketplace fcbtech/tz-skills
 ```
 
-To block PRs that are not linked to a sub-issue, also add the hook shown in `tz-sdlc/SKILL.md`.
+It needs Python 3.10+ and `gh` 2.94+, signed in with project access:
 
-Then ask naturally, for example `Create a dev sub-issue under pm#1234 for the batch filter`. Run its tests with `pytest tz-sdlc/tests`.
+```sh
+gh auth refresh -s repo,project,read:org
+gh auth setup-git
+```
+
+Then ask naturally, for example `Create a dev sub-issue under pm#1234 for the batch filter`. Copying the folder into a skills directory also works, but does not turn the hook on.
+
+Run its tests with `pytest tz-sdlc/tests`.
 
 ## Agent Instructions
 

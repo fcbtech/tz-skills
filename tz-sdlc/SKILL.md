@@ -6,7 +6,7 @@ compatibility: Requires Python 3.10+, network access, and gh 2.94+ signed in wit
 
 # SDLC sub-issue
 
-Creates one sub-issue in `fcbtech/pm` per the [SDLC SOP](https://outline.letstranzact.com/doc/sdlc-sop-GWLmvtHEK1). Run commands from this skill's directory.
+Creates one sub-issue in `fcbtech/pm` per the [SDLC SOP](https://outline.letstranzact.com/doc/sdlc-sop-GWLmvtHEK1). Run commands from this skill's directory: `${CLAUDE_SKILL_DIR}`.
 
 ## Steps
 
@@ -32,16 +32,7 @@ Every PR in an fcbtech repo must link to a sub-issue that has a parent.
 2. Start the PR description with `Closes fcbtech/pm#<number>`. Use `Part of fcbtech/pm#<number>` when more PRs are needed to finish the issue. PM automation ignores `Part of`, so update that issue's fields yourself.
 3. Write a description file in one command and run `gh pr create` in a later one.
 
-`scripts/check_pr_link.py` enforces this as a Claude Code hook and blocks a PR that is not linked. To set it up, add this to `hooks.PreToolUse` in `~/.claude/settings.json`, keeping any hooks already there:
-
-```json
-{
-  "matcher": "Bash",
-  "hooks": [
-    { "type": "command", "command": "python3 \"$HOME/.claude/skills/tz-sdlc/scripts/check_pr_link.py\"", "timeout": 60 }
-  ]
-}
-```
+The `tz-sdlc` plugin includes a hook (`scripts/check_pr_link.py`) that enforces this and blocks a PR that is not linked. Copying only the skill folder does not turn the hook on.
 
 ## Subtype
 
