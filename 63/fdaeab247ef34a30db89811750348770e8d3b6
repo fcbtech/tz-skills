@@ -1,0 +1,27 @@
+.claude-plugin/marketplace.json
+  s_e86af1d4b6b91e::t_d1f5bf085d4382 1-12
+README.md
+  s_e86af1d4b6b91e::t_50119ca58a3100 221,223-229,232-233,236,238
+tz-sdlc/.claude-plugin/plugin.json
+  s_e86af1d4b6b91e::t_22fd45916d8894 1-6
+tz-sdlc/SKILL.md
+  s_e86af1d4b6b91e::t_34d511f5751ee2 9,35
+tz-sdlc/hooks/hooks.json
+  s_e86af1d4b6b91e::t_00d907db909262 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "63fdaeab247ef34a30db89811750348770e8d3b6",
+  "prompts": {},
+  "sessions": {
+    "s_e86af1d4b6b91e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0c695d98-c6c2-4073-b45f-2c1621ae816a",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Faizal Mahmood <129145958+codebyfaizal@users.noreply.github.com>"
+    }
+  }
+}
