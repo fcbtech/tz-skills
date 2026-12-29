@@ -361,7 +361,7 @@ def run(args: argparse.Namespace) -> None:
         problems = mismatches(args, actual)
         if problems:
             raise SubIssueError("values read back do not match:\n- " + "\n- ".join(problems))
-    except SubIssueError as error:
+    except (SubIssueError, KeyError, TypeError, ValueError) as error:
         raise SubIssueError(
             f"{error}\n{PM}#{number} exists but is not fully set up. "
             f"Run the same command with --resume {number}; do not create it again."

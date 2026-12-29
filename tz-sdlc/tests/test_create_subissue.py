@@ -125,11 +125,12 @@ def test_closed_parent_stops_before_create(fake_run, monkeypatch):
         cs.run(args)
 
 
-def test_failure_after_create_points_to_resume(fake_run, monkeypatch):
+@pytest.mark.parametrize("error", [cs.SubIssueError("boom"), TypeError("null reply"), KeyError("item")])
+def test_failure_after_create_points_to_resume(fake_run, monkeypatch, error):
     args, _ = fake_run
 
     def fail(*_a):
-        raise cs.SubIssueError("boom")
+        raise error
 
     monkeypatch.setattr(cs, "create_issue", lambda *a: 42)
     monkeypatch.setattr(cs, "apply_fields", fail)

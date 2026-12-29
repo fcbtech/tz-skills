@@ -11,8 +11,10 @@ from typing import Any, Dict, List, Optional
 
 HEREDOC_RE = re.compile(r"<<-?\s*(['\"]?)(\w+)\1([^\n]*)\n.*?^\s*\2\s*$", re.DOTALL | re.MULTILINE)
 QUOTED_RE = re.compile(r"'[^']*'|\"(?:\\.|[^\"\\])*\"", re.DOTALL)
-# `gh` at the start of a command, after optional VAR=value assignments.
-GH = r"(?:^|[;&|(`\n]|\b(?:then|do|else)\s)\s*(?:\w+=\S*\s+)*gh\s+"
+SHELL_C_RE = re.compile(r"\b(?:ba|z)?sh\s+-\w*c\s+(?:'([^']*)'|\"((?:\\.|[^\"\\])*)\")", re.DOTALL)
+# `gh` at the start of a command, by name or path, after optional wrappers and VAR=value assignments.
+WRAPPER = r"(?:(?:!|env|command|exec|time|nohup|sudo|timeout\s+\S+|\w+=\S*)\s+)*"
+GH = r"(?:^|[;&|(`\n]|\b(?:then|do|else)\s)\s*" + WRAPPER + r"(?:[\w./~-]*/)?gh\s+"
 CREATE_RE = re.compile(GH + r"(?:(?:-R|--repo)[ =]\S+\s+)?pr\s+(?:create|new)\b([^\n;|&]*)")
 API_RE = re.compile(GH + r"api\b[^\n;|&]*\brepos/([\w.-]+/[\w.-]+)/pulls(?![\w/?])([^\n;|&]*)")
 API_WRITE_RE = re.compile(r"(?:^|\s)(?:-f|-F|--field|--raw-field|--input)\b|\bPOST\b")
@@ -41,6 +43,7 @@ Do not open the PR another way to avoid this check."""
 def without_text(command: str) -> str:
     """Drop heredocs and quoted text, so a mention of `gh pr create` is not taken for a call."""
     bare = HEREDOC_RE.sub(r"<<\2\3\n", command).replace("\\\n", " ")
+    bare = SHELL_C_RE.sub(lambda m: f"\n{m.group(1) or m.group(2) or ''}\n", bare)
     return QUOTED_RE.sub(lambda m: m.group(0) if "$(" in m.group(0) else '""', bare)
 
 

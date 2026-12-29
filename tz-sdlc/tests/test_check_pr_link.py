@@ -35,6 +35,13 @@ def parents(monkeypatch):
         "gh api repos/fcbtech/a/pulls -f title=x",
         "gh api -X POST repos/fcbtech/a/pulls --input b.json",
         "if true; then gh pr create; fi",
+        "timeout 60 gh pr create --fill",
+        "env X=1 gh pr create --fill",
+        "! gh pr create --fill",
+        "git push && command gh pr create",
+        "/opt/homebrew/bin/gh pr create --fill",
+        "bash -c 'gh pr create --fill'",
+        'bash -lc "cd a && gh pr create --fill"',
     ],
 )
 def test_detects_pr_creation(command):
@@ -52,6 +59,8 @@ def test_detects_pr_creation(command):
         "gh api repos/fcbtech/a/pulls",
         "gh api repos/fcbtech/a/pulls/3/comments -f body=x",
         "gh issue create --title x",
+        "echo gh pr create",
+        "bash -c 'gh pr view 1'",
     ],
 )
 def test_ignores_other_commands(command):
